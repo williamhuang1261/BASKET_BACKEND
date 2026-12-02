@@ -82,9 +82,13 @@ Search gets worse; it does not go down.
 
 ## Search infrastructure
 
-Three additive pieces, built for a posting that named OpenSearch, SQS and
-Spark explicitly. None of them replace the MongoDB Atlas path above — it is
-still what the client actually calls. See
+Three additive pieces that separate concerns the Atlas pipeline currently
+couples: OpenSearch as a second hybrid search engine, so the query logic is
+not tied to one vendor; SQS to move search reindexing off the request path, so
+a slow index never slows a catalog write; and Spark as an offline feature job,
+so per-store travel and price features are computed once in batch rather than
+per basket. None of them replace the MongoDB Atlas path above — it is still
+what the client actually calls. See
 [`docs/prd-search-infra-extension.md`](../BASKET_FRONTEND/docs/prd-search-infra-extension.md)
 for the full scoping and honesty notes; the short version is below.
 
